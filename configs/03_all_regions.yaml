@@ -1,0 +1,65 @@
+# Stage 5 (planned): All cortical regions (Frontal, Temporal, Parietal, Occipital, Central)
+stage: "03_all_regions"
+description: "Planned full-montage configuration across all five cortical lobes."
+regions:
+  - frontal
+  - temporal
+  - parietal
+  - occipital
+  - central
+
+data:
+  source: "synthetic"
+  synthetic:
+    n_epochs: 48
+    n_channels: 19
+    n_times: 300
+    sfreq: 150.0
+    n_subjects: 6
+    n_classes: 2
+    random_state: 42
+    ch_names:
+      - Fp1
+      - Fp2
+      - AF7
+      - AF8
+      - F3
+      - F4
+      - Fz
+      - F7
+      - F8
+      - T3
+      - T4
+      - T5
+      - T6
+      - P3
+      - P4
+      - Pz
+      - O1
+      - O2
+      - Cz
+
+dsp:
+  l_freq: 1.0
+  h_freq: 45.0
+  notch_freq: 50.0
+  notch_q: 30.0
+  filter_order: 4
+
+cv:
+  max_group_splits: 5
+  loso_threshold: 6
+  use_feature_selection: true
+  select_k_best: 24
+  random_state: 42
+  models:
+    - logreg
+    - random_forest
+    - hist_gbdt
+
+fusion:
+  strategy: "late_voting"
+
+output:
+  report_path: "reports/region_ablation.md"
+  save_artifacts: false
