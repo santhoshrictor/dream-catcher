@@ -1,0 +1,53 @@
+# Stage 1: Frontal lobe only (active verification configuration)
+stage: "01_frontal"
+description: "Stage 1 baseline using Frontal lobe 10-20 channels and homologous asymmetry pairs."
+regions:
+  - frontal
+
+data:
+  source: "synthetic"
+  synthetic:
+    n_epochs: 48
+    n_channels: 8
+    n_times: 300
+    sfreq: 150.0
+    n_subjects: 6
+    n_classes: 2
+    random_state: 42
+    ch_names:
+      - Fp1
+      - Fp2
+      - AF7
+      - AF8
+      - F3
+      - F4
+      - TP9
+      - TP10
+
+dsp:
+  l_freq: 1.0
+  h_freq: 45.0
+  notch_freq: 50.0
+  notch_q: 30.0
+  filter_order: 4
+  bands:
+    delta: [0.5, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+
+cv:
+  max_group_splits: 5
+  loso_threshold: 6
+  use_feature_selection: true
+  select_k_best: 12
+  random_state: 42
+  models:
+    - logreg
+    - random_forest
+    - hist_gbdt
+
+output:
+  report_path: "reports/region_ablation.md"
+  save_artifacts: false
